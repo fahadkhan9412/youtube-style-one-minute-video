@@ -76,11 +76,13 @@ const tree = (x, y, s) =>
       P("M-70 -60 C-120 -90 -90 -150 -60 -150 C-60 -210 50 -220 60 -156 C110 -150 110 -80 66 -60 C30 -44 -40 -44 -70 -60Z", "#3f8a4e", 5) +
       `<path d="M-40 -140 Q-20 -170 10 -170" stroke="#7fc37e" stroke-width="7" fill="none" stroke-linecap="round"/>`,
   );
-const sign = (w, h, l, c = "#d3222b", sz = 70) =>
-  R(-w / 2, -h / 2, w, h, "#fffaf0", 10, 7) +
+const sign = (w, h, l, c = "#d3222b", size = 70) => {
+  const sz = Math.min(size, (w - 36) / (Math.max(...l.map((x) => x.length)) * 0.6)); // long text shrinks to fit the board
+  return `<g data-sign="1">` + R(-w / 2, -h / 2, w, h, "#fffaf0", 10, 7) +
   C(-w / 2 + 18, -h / 2 + 18, 5, "#888", 2) +
   C(w / 2 - 18, -h / 2 + 18, 5, "#888", 2) +
-  l.map((x, i) => txt(0, (i - (l.length - 1) / 2) * sz * 1.02 + sz * 0.33, sz, x, c)).join("");
+  l.map((x, i) => txt(0, (i - (l.length - 1) / 2) * sz * 1.02 + sz * 0.33, sz, x, c)).join("") + "</g>";
+};
 const stamp = (l, sz = 110, c = "#d3222b") => {
   const w = l.length * sz * 0.72 + 50;
   return `<g>${R(-w / 2, -sz * 0.72, w, sz * 1.44, "#fffaf0ee", 12, 10, c)}${txt(0, sz * 0.36, sz, l, c, "ArchivoB")}</g>`;
@@ -546,7 +548,7 @@ const cafe = (T) =>
   R(-300, -300, 2600, 1500, "#f1d9a8", 0, 0) +
   Array.from({ length: 12 }, (_, i) => P(`M-300 ${230 + i * 60} H2300`, "none", 2.5, "#d9bd86")).join("") +
   R(-300, -60, 2600, 190, "#a3121f", 0, 6) +
-  txt(960, 95, 120, "CAFÉ DE PARIS", "#fffaf0", "Marker") +
+  `<g data-bg="1">${txt(960, 112, 100, "CAFÉ DE PARIS", "#fffaf0", "Marker")}</g>` +
   Array.from({ length: 14 }, (_, i) => P(`M${-60 + i * 150} 128 h150 q0 60 -75 60 q-75 0 -75 -60Z`, i % 2 ? "#fffaf0" : "#d3222b", 5)).join("") +
   [80, 1240]
     .map(

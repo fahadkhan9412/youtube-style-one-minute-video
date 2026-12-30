@@ -16,3 +16,4 @@ cartoon-video-pro/**/sfx.json
 cartoon-video-pro/**/*.wav
 cartoon-video-pro/**/*.mp4
 thumbnails/source/out*
+cartoon-video-pro/**/audit.json

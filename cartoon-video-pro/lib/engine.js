@@ -229,7 +229,10 @@ function ch(o, t) {
     face(o.m || "smile", t, o) +
     HAIR[o.hair || "victor"](o.hc);
   s += `<g transform="translate(${o.hx || 0} ${bob + (o.hy || 0)}) rotate(${tilt})">${hd}</g>` + front + (o.over || "");
-  return `<g transform="translate(${o.x} ${o.y}) scale(${(o.flip ? -1 : 1) * o.s} ${o.s}) rotate(${o.rot || 0})">${s}</g>`;
+  // data-* attributes are read by the variety audit in render.js, they do not change the picture
+  const q = (a) => (a ? a.slice(0, 2).map((v) => Math.round(v / 50)).join("_") : "-");
+  const tag = `data-pose="${q(o.aL)}|${q(o.aR)}|${o.legs === true ? "stand" : o.legs ? "walk" : "none"}" data-look="${o.hair || "victor"}/${o.suit || ""}/${o.skin || "skin"}"`;
+  return `<g ${tag} transform="translate(${o.x} ${o.y}) scale(${(o.flip ? -1 : 1) * o.s} ${o.s}) rotate(${o.rot || 0})">${s}</g>`;
 }
 const VIC = { hair: "victor", mus: "thin", suit: "#2b2a3a", stripes: 1, hank: 1, tie: "#d3222b", seed: 1 };
 const POI = { hair: "bald", mus: "big", suit: "#7a5230", bow: 1, tie: "#2f6b4f", skin: "skin2", seed: 2.3 };

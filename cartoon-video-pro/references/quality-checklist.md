@@ -7,6 +7,12 @@ Look at every frame on the contact sheets. Fix anything that fails, then check a
 - [ ] Sign text spelled correctly, 1-3 words, fully inside its board and the frame
 - [ ] Nothing important hidden: no sign over a face, no plant or money over text
 
+**Not a template**
+- [ ] Sign covered and sound off, every shot still shows a clear action
+- [ ] Look at the sheet from a distance: no two pictures look like copies
+- [ ] Objects named in the script are drawn, not only written on a sign
+- [ ] Lead has the same clothes and skin throughout
+
 **Not empty**
 - [ ] No large area of flat colour except as deliberate space around a sign
 - [ ] All four corners contain something

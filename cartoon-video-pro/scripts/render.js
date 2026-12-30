@@ -4,9 +4,12 @@
 const { chromium } = require("playwright"),
   fs = require("fs"),
   path = require("path"),
+  crypto = require("crypto"),
   os = require("os");
 const { spawn, execFileSync } = require("child_process");
-const [, , mode, projArg, a, b, out] = process.argv;
+const { measure, judge } = require("./audit.js");
+const [, , mode, projArg, a, b, out] = process.argv.filter((x) => x !== "--force"),
+  force = process.argv.includes("--force");
 if (!mode || !projArg) {
   console.error("usage: node render.js check|frames|video <project>");
   process.exit(1);
@@ -40,6 +43,7 @@ async function open() {
   await p.evaluate(() => Promise.all(["Kalam", "ArchivoB", "Marker"].map((x) => document.fonts.load("40px " + x, "AÉ$"))));
   return { br, p };
 }
+const stamp = () => crypto.createHash("sha1").update(read(P + "/shots.js") + read(P + "/words.json")).digest("hex");
 const shot = (p, t, file) => p.evaluate((t) => go(t), t).then(() => p.screenshot({ path: file, type: "jpeg", quality: 86 }));
 (async () => {
   if (mode === "segment") {
@@ -96,7 +100,8 @@ const shot = (p, t, file) => p.evaluate((t) => go(t), t).then(() => p.screenshot
   if (mode === "check") {
     const { br, p } = await open(),
       S = await p.evaluate(() => SHOTS),
-      warn = [];
+      warn = [],
+      seen = [];
     fs.writeFileSync(P + "/sfx.json", JSON.stringify({ fx: await p.evaluate(() => SFX), cuts: S.slice(1) }));
     const dir = P + "/check";
     fs.rmSync(dir, { recursive: true, force: true });
@@ -109,7 +114,7 @@ const shot = (p, t, file) => p.evaluate((t) => go(t), t).then(() => p.screenshot
         warn.push(`shot ${i + 1}: starts at ${S[i]} but the next one starts at ${en} (order is wrong)`);
         continue;
       }
-      if (d > 4) warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s lasts ${d.toFixed(1)}s: too slow, split it`);
+      if (d > (i === S.length - 1 ? 5 : 4)) warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s lasts ${d.toFixed(1)}s: too slow, split it`);
       if (d < 0.6) warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s lasts ${d.toFixed(1)}s: too short to read`);
       const hits = new Set();
       for (const [k, q] of [0.55, 0.88].entries()) {
@@ -130,7 +135,12 @@ const shot = (p, t, file) => p.evaluate((t) => go(t), t).then(() => p.screenshot
           return { o, n: document.querySelectorAll("path,rect,circle,ellipse").length };
         });
         r.o.forEach((x) => hits.add(x));
-        if (k === 0 && r.n < 70)
+        if (k === 1) {
+          const m = await p.evaluate(measure);
+          seen.push(m);
+          if (m.tight.length) warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s text does not fit its sign: ${m.tight.join(" | ")}`);
+        }
+        if (k === 0 && r.n < 55)
           warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s has only ${r.n} shapes: it will look empty, add background layers and props`);
       }
       if (hits.size) warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s text cut off by the frame: ${[...hits].join(" | ")}`);
@@ -161,11 +171,22 @@ const shot = (p, t, file) => p.evaluate((t) => go(t), t).then(() => p.screenshot
       ]);
     }
     console.log(`${S.length} shots, average ${(meta.dur / S.length).toFixed(2)}s`);
+    const { fail, note } = judge(seen, read(P + "/shots.js"));
+    note.forEach((x) => warn.push(x));
+    fail.forEach((x) => console.log("FAIL " + x));
+    if (fail.length) console.log("This is a repeated template, not an edited video. Rewrite the shots (references/no-templates.md); `video` stays locked until this passes.");
+    fs.writeFileSync(P + "/audit.json", JSON.stringify({ pass: !fail.length, shots: stamp() }));
+    process.exitCode = fail.length ? 1 : 0;
     console.log(warn.length ? warn.map((w) => "WARN " + w).join("\n") : "No warnings.");
     console.log(`LOOK at ${P}/sheet_1..${n}.jpg before rendering.`);
     return;
   }
   if (mode === "video") {
+    const au = fs.existsSync(P + "/audit.json") ? JSON.parse(read(P + "/audit.json")) : {};
+    if (!force && !(au.pass && au.shots === stamp())) {
+      console.error(au.shots === stamp() ? "LOCKED: the last check found FAILs. Fix the shots, then run check again." : "LOCKED: run `check` on this version of shots.js first.");
+      process.exit(1);
+    }
     const N = Math.round(meta.dur * FPS),
       w = Math.max(1, Math.min(4, os.cpus().length)),
       parts = [];

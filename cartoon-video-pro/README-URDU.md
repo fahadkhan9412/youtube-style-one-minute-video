@@ -12,7 +12,7 @@ Computer par yeh hona chahiye: Python 3.10+, Node.js 18+, ffmpeg, aur taqreeban 
 - **Koi aur AI:** folder apne project mein rakhein aur neeche wala message bhejein.
 
 ## AI ko yeh message bhejein
-> `cartoon-video-pro/SKILL.md` poori parho aur us ke har step par amal karo. References bhi parho. Topic: **[yahan topic likhein]**. Length: 60 second. Pehle setup chalao, phir script, voice, shot list aur shots banao. `render.js check` chala kar contact sheets khud dekho aur jab tak quality checklist poori na ho, theek karte raho. Aakhir mein final.mp4 do.
+> `cartoon-video-pro/SKILL.md` poori parho aur us ke har step par amal karo. References bhi parho. Topic: **[yahan topic likhein]**. Length: 60 second. Pehle setup chalao, phir script, voice, shot list aur shots banao. `render.js check` chala kar contact sheets khud dekho aur jab tak quality checklist poori na ho, theek karte raho. **Koi loop ya template mat banao: har shot haath se alag likho, jismein kahani ka asal kaam nazar aaye. Pehle mujhe shot list dikhao, phir code likho.** Check mein koi FAIL ho to video render mat karo, aur `--force` istemal mat karo. Aakhir mein contact sheets aur final.mp4 dono do.
 
 Apna voiceover ho to yeh bhi likhein:
 > Voiceover meri file `voice.mp3` se lena, aur animation usi ke lafzon ke saath sync karna.
@@ -26,6 +26,10 @@ Apna voiceover ho to yeh bhi likhein:
 | `scripts/` | Setup, voice, word timing, checker, render, music aur sound effects |
 | `examples/emu-war/` | Chota example, comments ke saath |
 | `examples/eiffel-tower/` | Poori 60 second ki video ka code, 32 shots |
+
+## Video fake ya template to nahi? Khud check karein
+AI se `sheet_1.jpg`, `sheet_2.jpg` maangein. Agar tasveeron mein wohi pose aur wohi layout bar bar ho, sirf background badla ho, to yeh likhein:
+> Yeh template video hai. `references/no-templates.md` parho aur saare shots dobara likho. Script mein jo cheez boli gayi hai (khat, rishwat, train, police) woh screen par hoti hui dikhao.
 
 ## Agar result phir bhi basic lage to AI ko yeh likhein
 - "Har 2 second baad naya shot do, aur close-up, split screen aur wide shots badal badal kar lagao."

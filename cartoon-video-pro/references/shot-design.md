@@ -1,5 +1,7 @@
 # Shot design
 
+Read `no-templates.md` first: the shot types below are for choosing from, never for looping over.
+
 ## Shot types to rotate
 1. **Wide**: whole set, character full body, extras. Establishes place. Character scale `s` 1.0-1.3.
 2. **Close-up**: head fills about half the height. Reactions, secrets, punchlines. `s` 2.0-2.4.

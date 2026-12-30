@@ -22,6 +22,8 @@ You need a machine where you can run commands (Python 3.10+, Node 18+, ffmpeg). 
 | Music only | Ducked music, a swish on cuts, pops, thuds and a sound for each action |
 | Sent without looking | Contact sheets inspected, faults fixed, then rendered |
 
+**The worst failure is the template video**: one layout looped with a new background and a new sign each time. It passes for fast and dense, and users call it garbage. Read `references/no-templates.md` before planning shots. Each shot is written by hand and shows its own action.
+
 Hold your work to the right-hand column. When a shot feels finished, ask what the viewer's eye finds in the four corners and what is moving besides the main character.
 
 ## Workflow
@@ -41,7 +43,7 @@ $S/.venv/bin/python $S/scripts/voice.py project --input user.mp3 --target 60   #
 ```
 This tightens dead air, fits the length and writes `words.json` with the second each word is spoken. Do this before drawing: animation follows the voice, never the reverse. Compare the printed words to the script. If the user supplied a voice, always use it, and tell them if you sped it up.
 
-**4. Shot list.** Read `references/shot-design.md`. Before coding, write a table: word cue, shot type, set, action, joke, sign text, sound. Aim for `seconds / 2` shots, no two neighbours with the same type and set.
+**4. Shot list.** Read `references/shot-design.md`. Before coding, write a table in `project/shotlist.md`: word cue, **verb** (who does what to what), shot type, set, new drawing needed, joke, sign text, sound. "He stands and waves" is not a verb that tells a story. Aim for `seconds / 2` shots, no two neighbours with the same type and set, and signs in no more than about two thirds of shots.
 
 **5. Build `project/shots.js`.** Read `references/library-api.md`, then study `examples/emu-war/shots.js` (short, commented, makes its own props and set). `examples/eiffel-tower/shots.js` is a full 32-shot video to borrow layouts from. Minimal shot:
 ```js
@@ -57,7 +59,7 @@ A new topic needs its own set and at least 2-4 custom props. Reusing Paris house
 ```bash
 node $S/scripts/render.js check project
 ```
-It reports late or slow shots, thin sets and text cut off by the frame, and builds `sheet_*.jpg`. Then open the sheets and look at every frame against `references/quality-checklist.md`. The linter cannot see a covered face or a floating object; you can. Expect two or three rounds; the first is never good enough to send. For detail use `render.js frames project 12.4,31.0`.
+It reports slow shots, thin sets and cropped text (WARN), and repeated templates (FAIL, which locks `video` until fixed). It also builds `sheet_*.jpg`. Then open the sheets and look at every frame against `references/quality-checklist.md`. The linter cannot see a covered face or a floating object; you can. Expect two or three rounds; the first is never good enough to send. For detail use `render.js frames project 12.4,31.0`.
 
 **7. Render and mix.**
 ```bash
@@ -73,6 +75,8 @@ A 60 s video takes a few minutes. The result is `project/final.mp4`. If you edit
 - Layer order in a shot: set, back characters, main character, table/desk, props, foreground blur, then signs and stamps last.
 - Everything must be a pure function of time. No `Math.random()`; use `rnd(i)`. Frames are rendered in parallel, so random values would flicker.
 - `T` is absolute time (use it for loops and word cues); `t` is time inside the shot (use it for entrances).
+- Never create shots with a loop or a shared shot function. Write each `sh(...)` yourself.
+- The lead keeps one outfit unless the story is about a disguise.
 - Overlay text is 1-3 words. The narrator says the sentence; the sign gives the punch.
 - Keep the user's earlier requests (length, language, topic, no captions and so on) through every revision.
 - Users who say "basic", "empty" or "slow" want denser sets, more shots and more motion, not a longer explanation. Change those three first.
