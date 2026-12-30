@@ -24,8 +24,14 @@ Apna voiceover ho to yeh bhi likhein:
 | `references/` | Script, shot design, code ki guide, quality checklist |
 | `lib/` | Characters, camera, sets aur props ka code |
 | `scripts/` | Setup, voice, word timing, checker, render, music aur sound effects |
+| `examples/tesla-chapter/` | **Sab se behtar example:** lambi video ka aik chapter, 38 second, 21 alag shots |
 | `examples/emu-war/` | Chota example, comments ke saath |
 | `examples/eiffel-tower/` | Poori 60 second ki video ka code, 32 shots |
+
+## Lambi video (90 second se zyada) ke liye yeh message bhejein
+> `cartoon-video-pro/SKILL.md`, `references/long-videos.md` aur `references/no-templates.md` poori parho, aur `examples/tesla-chapter/shots.js` dekho: mujhe is level ki quality chahiye. Topic: **[topic]**. Poori script chapters mein likho, har chapter 30-45 second. **Pehle sirf chapter 1 banao** aur mujhe contact sheet aur video dikhao. Jab main OK karun tab chapter 2 shuru karna. Har chapter mein kam se kam 3 nayi jagah aur nayi cheezein haath se draw karo. Random pose ya deewar ka rang badalna variety nahi hai. `--force` istemal mat karo.
+
+Poori 10 minute ki video ek hi message mein mat maangein: AI thak kar aik hi kamra baar baar dikhata hai. Chapter by chapter karwane se quality barqarar rehti hai.
 
 ## Video fake ya template to nahi? Khud check karein
 AI se `sheet_1.jpg`, `sheet_2.jpg` maangein. Agar tasveeron mein wohi pose aur wohi layout bar bar ho, sirf background badla ho, to yeh likhein:

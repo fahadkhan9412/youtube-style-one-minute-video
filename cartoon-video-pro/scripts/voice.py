@@ -47,9 +47,16 @@ a, _ = sf.read(P / 'voice.wav'); dur = o.target or round(len(a) / SR + 1.4, 1); 
 import sherpa_onnx
 D = next(M.glob('sherpa-onnx-nemo-parakeet*'))
 r = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=str(D / 'encoder.int8.onnx'), decoder=str(D / 'decoder.int8.onnx'), joiner=str(D / 'joiner.int8.onnx'), tokens=str(D / 'tokens.txt'), num_threads=4, model_type='nemo_transducer')
-s = r.create_stream(); s.accept_waveform(16000, resample_poly(a, 1, 3).astype('float32')); r.decode_stream(s); words = []
-for tok, t in zip(s.result.tokens, s.result.timestamps):
-    if tok[0] in ' \u2581' or not words: words.append([tok.strip(' \u2581'), round(t, 2)])
-    else: words[-1][0] += tok
+x = resample_poly(a, 1, 3).astype('float32'); words = []; pos = 0
+while pos < len(x):  # the recogniser takes about 30 s at a time: cut long recordings at the quietest moment
+    end = len(x)
+    if end - pos > 28 * 16000:
+        lo = pos + 18 * 16000; win = 3200
+        e = np.convolve(x[lo:pos + 28 * 16000] ** 2, np.ones(win), 'valid'); end = lo + int(e.argmin()) + win // 2
+    s = r.create_stream(); s.accept_waveform(16000, x[pos:end]); r.decode_stream(s); new = True
+    for tok, t in zip(s.result.tokens, s.result.timestamps):
+        if tok[0] in ' \u2581' or new: words.append([tok.strip(' \u2581'), round(t + pos / 16000, 2)]); new = False
+        else: words[-1][0] += tok
+    pos = end
 json.dump(words, open(P / 'words.json', 'w'), ensure_ascii=False)
 print(f'voice {len(a)/SR:.1f}s  tempo {tempo:.2f}x  video {dur}s'); print(' '.join(f'{w}@{t}' for w, t in words))

@@ -18,7 +18,25 @@ const measure = () => {
   }).map((e) => e.textContent);
   // background = the first big shapes painted
   const bg = [...document.querySelectorAll("#r path, #r rect")].filter((e) => !e.closest("defs") && box(e).width > 1300).slice(0, 5).map((e) => e.tagName + e.getAttribute("fill")).join();
-  return { chars, signs, tight, bg };
+  // scenery = every sharp shape that is not a character. Key ignores colour and position, so a re-tinted wall is the same wall.
+  const scene = [...document.querySelectorAll("#r path, #r rect, #r circle, #r ellipse")]
+    .filter((e) => !e.closest("defs, clipPath, [data-pose], [data-sign], [filter]"))
+    .map((e) => {
+      const b = box(e), a = (n) => Math.round(+e.getAttribute(n) || 0);
+      const k = e.tagName === "path" ? e.getAttribute("d") : [e.tagName, a("width"), a("height"), a("r"), a("rx"), a("ry")].join();
+      let h = 7;
+      for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) | 0;
+      return [h, Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2), seen(b) ? 1 : 0];
+    });
+  const words = [...document.querySelectorAll("[data-sign]")].filter((e) => seen(box(e))).map((e) => e.textContent.trim());
+  // big text lying on a face
+  const covered = chars.slice(0, 3).filter((c) => [...document.querySelectorAll("#r text")].some((t) => {
+    if (t.closest("[data-pose], [data-bg]")) return false;
+    const b = box(t), r = 70 * c.s,
+      w = Math.min(b.right, c.x + r) - Math.max(b.left, c.x - r), h = Math.min(b.bottom - b.height * 0.2, c.y + r) - Math.max(b.top + b.height * 0.2, c.y - r);
+    return b.height > 60 && w > 0 && h > 0 && w * h > 0.22 * 4 * r * r;
+  })).length;
+  return { chars, signs, tight, bg, scene, words, covered };
 };
 
 const top = (list) => {
@@ -28,7 +46,18 @@ const top = (list) => {
 };
 const size = (c) => (!c ? "no big character" : c.s < 0.95 ? "wide" : c.s < 1.35 ? "medium" : c.s < 1.85 ? "medium close" : "close-up");
 
-const judge = (shots, source) => {
+// alive = between the start and the end of the shot somebody acts, walks or something in the scenery really moves
+const alive = (a, b) => {
+  const x = a.chars[0], y = b.chars[0];
+  if (x && y && (x.pose !== y.pose || /walk/.test(y.pose) || Math.hypot(x.x - y.x, x.y - y.y) > 110)) return true;
+  if (!!x !== !!y || a.chars.length !== b.chars.length) return true;
+  const n = Math.min(a.scene.length, b.scene.length);
+  let moved = Math.abs(a.scene.length - b.scene.length); // things that appeared, e.g. an explosion
+  for (let i = 0; i < n; i++) if ((a.scene[i][3] || b.scene[i][3]) && (a.scene[i][0] !== b.scene[i][0] || Math.hypot(a.scene[i][1] - b.scene[i][1], a.scene[i][2] - b.scene[i][2]) > 90)) moved++;
+  return moved >= 8;
+};
+// shots: end-of-shot measurements, each with .start = measurement near the beginning and .t = start second
+const judge = (shots, source, words = []) => {
   const fail = [],
     note = [],
     n = shots.length,
@@ -57,6 +86,28 @@ const judge = (shots, source) => {
   if (sgN > Math.max(3, n * 0.3)) fail.push(`${sgN} signs pop up in the same spot of the screen: place each one where the action is, and use stamps, tags, newspapers or bubbles instead`);
   if (sg.length > n * 0.8) note.push(`${pc(sg.length)} of shots have a sign: let some pictures speak alone`);
 
+  const still = shots.filter((s) => s.start && !alive(s.start, s));
+  if (still.length > n * 0.35) fail.push(`${still.length} of ${n} shots are frozen: nobody acts and nothing moves except idle wobble. Use act(), walk(), fling(), draw(), tally() from lib/motion.js`);
+  const heard = new Set(words.map((w) => w[0].toLowerCase().replace(/[^a-z0-9]/g, ""))),
+    all = shots.flatMap((s) => s.words || []),
+    lazy = all.filter((x) => /^[\w'.,!?-]+$/.test(x) && heard.has(x.toLowerCase().replace(/[^a-z0-9]/g, "")));
+  if (all.length >= 6 && lazy.length > all.length * 0.5) fail.push(`${lazy.length} of ${all.length} signs only repeat one spoken word (${[...new Set(lazy)].slice(0, 6).join(", ")}): a sign must add a number, a joke, a name or a reaction`);
+
+  // how much is really drawn for this film
+  const sets = shots.map((s) => { const first = new Set(((s.start || s).scene || []).filter((x) => x[3]).map((x) => x[0])); return new Set((s.scene || []).filter((x) => x[3]).map((x) => x[0]).filter((k) => first.has(k))); });
+  if (n >= 20) {
+    const alike = (a, b) => { let c = 0; a.forEach((k) => b.has(k) && c++); return c / Math.max(1, a.size + b.size - c) > 0.5 && a.size > 5 && b.size > 5; };
+    const near = sets.map((a) => sets.filter((b) => alike(a, b)).length), m = Math.max(...near), limit = n >= 60 ? 0.12 : 0.25;
+    if (m > n * limit) fail.push(`one place fills ${m} of ${n} shots (first at ${shots[near.indexOf(m)].t.toFixed(0)}s; another wall colour does not make it a new place). Limit is ${Math.round(limit * 100)}%: move the story to other places or show objects, maps, close-ups`);
+    const known = new Set(), fresh = sets.map((a) => { let c = 0; a.forEach((k) => { if (!known.has(k)) { c++; known.add(k); } }); return c >= 6; });
+    const f = fresh.filter(Boolean).length;
+    if (f < n * 0.5) fail.push(`only ${f} of ${n} shots contain anything newly drawn: the rest re-use old scenery. At least half need a new prop or place`);
+    for (let i = 0; i + 15 <= n; i += 15) {
+      const c = fresh.slice(i, i + 15).filter(Boolean).length;
+      if (c < 5) fail.push(`${shots[i].t.toFixed(0)}s-${(shots[i + 15] ? shots[i + 15].t : shots[n - 1].t).toFixed(0)}s runs out of ideas: ${c} of 15 shots show something new, need 5`);
+    }
+  }
+
   for (let k = 2; k <= 10; k++) {
     const pairs = shots.slice(k).filter((s, i) => s.bg === shots[i].bg).length;
     if (n >= k * 2.5 && pairs > (n - k) * 0.8 && new Set(shots.map((s) => s.bg)).size >= Math.min(3, k)) {
@@ -70,4 +121,4 @@ const judge = (shots, source) => {
   if (hairN > n * 0.3 && looks.size > 4) fail.push(`the main character appears in ${looks.size} different suit/skin colours: keep one look so viewers recognise them`);
   return { fail, note };
 };
-module.exports = { measure, judge };
+module.exports = { measure, judge, alive };

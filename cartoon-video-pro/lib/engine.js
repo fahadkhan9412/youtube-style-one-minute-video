@@ -50,6 +50,7 @@ const DEFS = `<defs>
 <linearGradient id="iron" x2="1" y2="0"><stop offset="0" stop-color="#b9744a"/><stop offset=".5" stop-color="#9a5a38"/><stop offset="1" stop-color="#6e3d27"/></linearGradient>
 <linearGradient id="wood" x2="0" y2="1"><stop offset="0" stop-color="#4a281a"/><stop offset="1" stop-color="#24120d"/></linearGradient>
 <linearGradient id="cloth" x2="0" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset="1" stop-color="#bfa777"/></linearGradient>
+<filter id="whip" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="38 0"/></filter>
 <filter id="b6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="b14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
 <clipPath id="cl"><rect width="960" height="1080"/></clipPath><clipPath id="cr"><rect x="963" width="957" height="1080"/></clipPath>
@@ -243,7 +244,7 @@ const push = (t, d, z0, z1, cx, cy, c) => cam(mix(z0, z1, es(t / d) * 0.7 + 0.3 
 const SH = [],
   FX = [];
 // sh(startSecond, (t,d,T)=>svg)  t = seconds into the shot, d = shot length, T = absolute second
-const sh = (t0, f) => SH.push([t0, f]);
+const sh = (t0, f, o = {}) => SH.push([t0, f, o]);
 // fx('pop'|'thud'|'whoosh'|'ching'|'ding'|'clang'|'scribble'|'train'|'phone'|'whistle'|'run'|'press', second)
 const fx = (type, t, gain = 1) => FX.push({ type, t: +t.toFixed(3), gain });
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -257,14 +258,36 @@ const cue = (phrase, nth = 1, off = 0) => {
     if (p.every((x, k) => WORDS[i + k] && hit(norm(WORDS[i + k][0]), x)) && ++n === nth) return WORDS[i][1] + off;
   throw new Error(`cue: "${phrase}" #${nth} is not in words.json. Heard: ${WORDS.map((w) => w[0]).join(" ")}`);
 };
+// Transitions: sh(start, fn, { cut: 'whip'|'up'|'iris'|'wipe'|'zoom'|'flash'|'none' }). Default 'punch' = tiny zoom kick.
+// Use a special one about every 5th-8th cut, when place or time changes. Same transition every time looks cheap.
 function frame(T) {
   let i = 0;
   for (let k = 0; k < SH.length; k++) if (T >= SH[k][0] - 1e-6) i = k;
-  const st = SH[i][0],
-    en = SH[i + 1] ? SH[i + 1][0] : DUR,
-    t = T - st;
-  // every cut lands with a tiny zoom + tilt that settles in 0.2 s
-  const z = i && t < 0.2 ? mix(1.09, 1, eo(t / 0.2)) : 1,
-    rr = i && t < 0.2 ? (i % 2 ? 1 : -1) * mix(1.1, 0, eo(t / 0.2)) : 0;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${DEFS}<rect width="1920" height="1080" fill="#0b0807"/><g transform="translate(960 540) scale(${z * (1 + Math.abs(rr) * 0.02)}) rotate(${rr}) translate(-960 -540)">${SH[i][1](t, en - st, T)}</g><rect width="1920" height="1080" fill="url(#vg)"/></svg>`;
+  const body = (j) => {
+    const e = SH[j + 1] ? SH[j + 1][0] : DUR;
+    return SH[j][1](T - SH[j][0], e - SH[j][0], T);
+  };
+  const t = T - SH[i][0],
+    cut = i ? SH[i][2].cut || "punch" : "none",
+    D = 0.3,
+    p = es(t / D),
+    clip = (id, shape, c) => `<clipPath id="${id}">${shape}</clipPath><g clip-path="url(#${id})">${c}</g>`,
+    full = '<rect width="1920" height="1080"/>',
+    at = (x, y, id, c) => `<g transform="translate(${x} ${y})">${clip(id, full, c)}</g>`;
+  let art;
+  if (cut === "punch" && t < 0.2) {
+    const z = mix(1.09, 1, eo(t / 0.2)),
+      r = (i % 2 ? 1 : -1) * mix(1.1, 0, eo(t / 0.2));
+    art = `<g transform="translate(960 540) scale(${z * (1 + Math.abs(r) * 0.02)}) rotate(${r}) translate(-960 -540)">${body(i)}</g>`;
+  } else if (t >= D || cut === "none" || cut === "punch") art = body(i);
+  else if (cut === "whip") art = `<g filter="url(#whip)">${at(-1920 * p, 0, "ta", body(i - 1)) + at(1920 * (1 - p), 0, "tb", body(i))}</g>`;
+  else if (cut === "up") art = at(0, -1080 * p, "ta", body(i - 1)) + at(0, 1080 * (1 - p), "tb", body(i));
+  else if (cut === "iris") art = body(i - 1) + clip("tb", `<circle cx="960" cy="540" r="${1120 * p}"/>`, body(i)) + C(960, 540, 1120 * p, "none", 16);
+  else if (cut === "wipe") {
+    const x = mix(-500, 2200, p);
+    art = body(i - 1) + clip("tb", `<path d="M-900 0 H${x + 300} L${x} 1080 H-900Z"/>`, body(i)) + P(`M${x + 300} -20 L${x} 1100`, "none", 34, "#d3222b") + P(`M${x + 345} -20 L${x + 45} 1100`, "none", 16, "#fffaf0");
+  } else if (cut === "zoom") art = p < 0.5 ? cam(1 + p * 5, 960, 540, body(i - 1)) : cam(mix(1.5, 1, (p - 0.5) * 2), 960, 540, body(i));
+  else if (cut === "flash") art = body(i) + `<rect width="1920" height="1080" fill="#fffdf0" opacity="${0.8 * (1 - p)}"/>`;
+  else throw new Error("unknown cut: " + cut);
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${DEFS}<rect width="1920" height="1080" fill="#0b0807"/>${art}<rect width="1920" height="1080" fill="url(#vg)"/></svg>`;
 }

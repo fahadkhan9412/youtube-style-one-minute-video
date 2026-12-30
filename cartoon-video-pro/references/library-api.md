@@ -69,3 +69,33 @@ Definitions are in `lib/props.js`; read one before using unusual arguments.
 3. Add one moving part: spinning blades, swinging sign, steam.
 4. Shift control points a little off perfect symmetry; it should look hand-drawn.
 5. View it large with `render.js frames` before building shots around it.
+
+## Motion kit (lib/motion.js)
+See every function in use in `examples/tesla-chapter/shots.js`.
+
+**Acting.** Characters must change pose inside a shot, on a word:
+```js
+ch({ ...EDI, x: 900, y: 500, s: 2, m: T > cue('problem') ? 'worried' : 'smile',
+     ...act(T, [[start, 'hips'], [cue('problem'), 'head']]) }, T)       // snaps into the pose with overshoot
+const w = walk(T, 21.5, 22.5, -80, 420);                                // walks in and stops
+ch({ ...TES, ...w, y: 598 + w.dy, s: 1, ...act(T, [[21, 'rest'], [cue('money'), 'offer']]) }, T)
+```
+Poses: `rest point pointUp hips shrug cheer think offer hold lift belly head mouth fists`, or your own `[[l...],[r...]]`. Arms move; give them something to hold with `over`.
+
+| Function | Use |
+|---|---|
+| `key(T, [[t,v],...])` | keyframes for any number or array |
+| `shake(T, t0, amp, svg)` | camera shake on an impact |
+| `parallax(p, dist, [[depth, svg],...])` | layers at different speeds |
+| `says(T, x, y, size, [['FIX',t1],['THEM!',t2,'#ffd84d']])` | words punch in one by one |
+| `ink(x,y,size,text,colour)` | heavy outlined text |
+| `tally(T,t0,t1,from,to,x,y,size,fmt)` | racing number |
+| `nameCard(T,t0,x,y,NAME,'joke',colour,dir)` | sliding name ribbon |
+| `headline(T,t0,x,y,s,PAPER,['LINE','LINE'],pic)` | spinning newspaper |
+| `typeOn(T,t0,text,charsPerSecond)` | typed text (returns a string) |
+| `draw(path,p,width,colour)` `ring(T,t0,x,y,rx,ry,colour)` | self-drawing route, graph, underline; red circle round a detail |
+| `bars(T,t0,x,y,w,h,[['DC',.3,'#..'],...])` | growing chart |
+| `zap(x1,y1,x2,y2,T)` `sparks(T,t0,x,y,n,r)` `smoke(T,x,y,n,colour,s)` `rain(T,n)` | energy and weather |
+| `fling(T,t0,x,y,n,i=>svg,power)` | throw papers, gears, coins, earth |
+
+**Transitions:** `sh(start, fn, { cut: 'whip' })`. `whip` new place, `iris` new scene, `wipe` time passes, `up` going down or pages, `zoom` into a thought, `flash` impact, `none` hard cut in a fast run; default is a small punch. Use a special one about every 5th-8th cut.

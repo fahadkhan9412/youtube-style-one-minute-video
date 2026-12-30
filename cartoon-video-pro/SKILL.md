@@ -45,7 +45,9 @@ This tightens dead air, fits the length and writes `words.json` with the second 
 
 **4. Shot list.** Read `references/shot-design.md`. Before coding, write a table in `project/shotlist.md`: word cue, **verb** (who does what to what), shot type, set, new drawing needed, joke, sign text, sound. "He stands and waves" is not a verb that tells a story. Aim for `seconds / 2` shots, no two neighbours with the same type and set, and signs in no more than about two thirds of shots.
 
-**5. Build `project/shots.js`.** Read `references/library-api.md`, then study `examples/emu-war/shots.js` (short, commented, makes its own props and set). `examples/eiffel-tower/shots.js` is a full 32-shot video to borrow layouts from. Minimal shot:
+**For anything over 90 seconds, stop and read `references/long-videos.md` now.** Long films fail differently: the AI runs out of ideas after a minute and fills the rest with one room and random poses.
+
+**5. Build `project/shots.js`.** Read `references/library-api.md` (including the motion kit: `act`, `walk`, `says`, `tally`, `fling`, transitions), then study `examples/tesla-chapter/shots.js`: this is the quality target, 21 shots with 21 different pictures. Also see `examples/emu-war/shots.js` (short, commented, makes its own props and set). `examples/eiffel-tower/shots.js` is a full 32-shot video to borrow layouts from. Minimal shot:
 ```js
 sh(cue('bribe') - 0.1, (t, d, T) => push(t, d, 1.0, 1.1, 960, 540,        // camera
   resto(T) +                                                              // dense set
@@ -75,6 +77,8 @@ A 60 s video takes a few minutes. The result is `project/final.mp4`. If you edit
 - Layer order in a shot: set, back characters, main character, table/desk, props, foreground blur, then signs and stamps last.
 - Everything must be a pure function of time. No `Math.random()`; use `rnd(i)`. Frames are rendered in parallel, so random values would flicker.
 - `T` is absolute time (use it for loops and word cues); `t` is time inside the shot (use it for entrances).
+- In every shot somebody **does** something with a beginning and an end: use `act()` or `walk()`, not one fixed pair of arms.
+- Library windows and newspapers show the Eiffel Tower by default. Outside Paris use `nightwin(..., T, 0)` and `news(..., pic)`.
 - Never create shots with a loop or a shared shot function. Write each `sh(...)` yourself.
 - The lead keeps one outfit unless the story is about a disguise.
 - Overlay text is 1-3 words. The narrator says the sentence; the sign gives the punch.

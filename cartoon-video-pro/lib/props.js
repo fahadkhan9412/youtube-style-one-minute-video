@@ -210,7 +210,8 @@ const wallR = (c = "url(#wood)") =>
   R(-100, -100, 2200, 1300, c, 0, 0) +
   [0, 1, 2, 3, 4, 5, 6, 7].map((i) => R(40 + i * 250, 120, 190, 560, "#00000022", 4, 4, "#120806")).join("") +
   R(-100, 700, 2200, 26, "#5b3322", 0, 4);
-const nightwin = (x, y, w, h, t) =>
+// last argument 0 = no Eiffel Tower outside (use it for every story that is not in Paris)
+const nightwin = (x, y, w, h, t, paris = 1) =>
   R(x, y, w, h, "url(#night)", 0, 8, "#7a5a2a") +
   [0, 1, 2, 3, 4, 5, 6, 7, 8]
     .map((i) =>
@@ -225,7 +226,7 @@ const nightwin = (x, y, w, h, t) =>
       ),
     )
     .join("") +
-  g(x + w * 0.5, y + h - 4, (0.26 * h) / 300, 0, tower({ f: "#1a2148", c: "#0c1230", lw: 6 })) +
+  (paris ? g(x + w * 0.5, y + h - 4, (0.26 * h) / 300, 0, tower({ f: "#1a2148", c: "#0c1230", lw: 6 })) : "") +
   P(`M${x + w / 2} ${y} V${y + h}`, "none", 7, "#7a5a2a") +
   P(
     `M${x - 60} ${y - 30} C${x - 20} ${y + h * 0.4} ${x - 10} ${y + h} ${x - 50} ${y + h + 60} L${x - 110} ${y + h + 60} L${x - 110} ${y - 30}Z M${x + w + 60} ${y - 30} C${x + w + 20} ${y + h * 0.4} ${x + w + 10} ${y + h} ${x + w + 50} ${y + h + 60} L${x + w + 110} ${y + h + 60} L${x + w + 110} ${y - 30}Z`,
@@ -587,7 +588,8 @@ const tbl = (x, y, s, T, c) =>
             .join(""),
       ),
   );
-const news = (x, y, s, T, h, o = "") =>
+// pic = your own svg (drawn around 0,0 within +-60) instead of the Eiffel Tower photo
+const news = (x, y, s, T, h, o = "", pic = null) =>
   g(
     x,
     y,
@@ -598,7 +600,7 @@ const news = (x, y, s, T, h, o = "") =>
       T1x(-135, -34, 31, h) +
       lines(-240, 10, 210, 7) +
       R(40, -60, 190, 110, "#cfe3e6", 0, 4) +
-      g(135, 48, 0.1, 0, tower({ lw: 16 })) +
+      (pic !== null ? g(135, 0, 1, 0, pic) : g(135, 48, 0.1, 0, tower({ lw: 16 }))) +
       lines(40, 80, 190, 4) +
       P("M-282 40 l30 -10 m-30 24 l32 0 M282 40 l-30 -10 m30 24 l-32 0", "none", 10) +
       o,
