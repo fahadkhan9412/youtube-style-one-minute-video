@@ -1,6 +1,6 @@
 ---
 name: cartoon-video-pro
-description: Makes finished, high-quality 1080p cartoon explainer videos (thick-outline characters, dense sets, fast cuts, voice-synced signs, music, sound effects) from a topic, script or voiceover file, using code instead of paid video generators. Also writes and repairs video scripts so they hold viewers: hooks, story, simple explanations, no textbook language. Use this whenever the user asks for an animated video, faceless YouTube video, cartoon story, explainer, documentary-style short, or "a video like this one", asks for a video script or says a script is boring, or complains that generated videos look basic, empty, slow or amateur, even if they do not mention animation or this skill by name.
+description: Makes finished, high-quality 1080p cartoon explainer videos (thick-outline characters, dense sets, fast cuts, voice-synced signs, music, sound effects) from a topic, script or voiceover file, using code instead of paid video generators. Also writes and repairs video scripts so they hold viewers, with hooks, story, simple explanations, no textbook language. Use this whenever the user asks for an animated video, faceless YouTube video, cartoon story, explainer, documentary-style short, or "a video like this one", asks for a video script or says a script is boring, or complains that generated videos look basic, empty, slow or amateur, even if they do not mention animation or this skill by name.
 ---
 
 # Cartoon Video Pro
