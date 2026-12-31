@@ -22,7 +22,7 @@ for m in re.finditer(HOOKS, text, re.I): fail.append(f'dead phrase "{m[0]}": cut
 first = ' '.join(text.split()[:35])
 if not re.search(r'\b(he|she|his|her|i|you|man|woman|trader|boss|founder|\w+ president|ceo|clerk)\b', first, re.I): fail.append('no person in the first 35 words: open on somebody doing something, not on a company')
 voiced = any('voice=' in x for x in tags) or re.search(r'["\u201c]', raw)
-if not voiced: fail.append('nobody speaks: use at least one real, sourced quote, with its own voice')
+if not voiced: (warn if n < 200 else fail).append('nobody speaks: use at least one real, sourced quote, with its own voice')
 if len(tags) < 3 * mins: fail.append(f'{len(tags)} voice directions in {mins:.1f} min (need {3 * mins:.0f}): mark slow / fast / soft / loud / pause where the feeling changes')
 run = best = 0; at = ''
 for x, k in zip(S, L):  # longest stretch with no question, no punch, no turn

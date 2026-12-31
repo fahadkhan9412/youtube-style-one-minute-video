@@ -1,0 +1,137 @@
+[whispers] Singapore. February, 1995. A young trader leaves a note... and disappears.
+
+[curious] Two words. I'll tell you what they were. But not yet.
+
+[serious] Because three days later, one of the oldest banks in Britain is finished.
+
+[amazed] This bank helped America buy LOUISIANA! From Napoleon! It survived wars. It survived panics. It survived for more than two hundred years.
+
+[deadpan] It did not survive Nick.
+
+[curious] So how does one man, not even thirty, break a bank?
+
+[mischievously] It starts with a drawer.
+
+[warmly] Picture your first weeks in a new job. You break something expensive. Nobody saw it.
+
+[nervous] You can tell your boss. Or you can push the pieces into a drawer... and smile.
+
+[calm] July, 1992. Nick Leeson, the son of a plasterer, is running a little trading team for Barings Bank, on the far side of the world from London.
+
+[serious] A trainee gets an order. Buy twenty contracts.
+
+[gasps] She sells twenty instead!
+
+[sad] Cost of the mistake? Twenty thousand pounds.
+
+[curious] So does Nick tell London?
+
+[whispers] He has a drawer. An account almost nobody looks at. Number eight, eight, eight, eight, eight.
+
+[sarcastic] Eight is a lucky number there. What could possibly go wrong?
+
+[calm] At least, that's the story as Nick tells it. What happened next is not in doubt.
+
+[nervous] He makes a bad trade of his own. Into the drawer. Then another one. Into the drawer.
+
+[serious] By the end of that year, there are two million pounds in there. Not money. Losses.
+
+[curious] Why not just stop? Well... would you?
+
+[warmly] You lose ten dollars to a friend. So you say, double or nothing. You lose again. Double or nothing!
+
+[excited] One win! That's all you need! One good day, and nobody ever has to know!
+
+[deadpan] A year later, it's twenty-three million.
+
+[whispers] That's not a drawer anymore. That's a basement.
+
+[curious] And London? Surely somebody in London is worried?
+
+[excited] London is THRILLED! On paper, Nick is a genius! The profits keep coming! Give that man a bonus!
+
+[mischievously] Now, here's how a bank normally protects itself. One person makes the trades. A different person checks them.
+
+[serious] You don't let the player keep the score.
+
+[curious] So who was keeping Nick's score?
+
+[pause=0.4] Nick was.
+
+[laughs] He was the player, AND the referee!
+
+[calm] To be fair, somebody did notice. The bank's own auditors wrote a report. They had concerns about him.
+
+[sighs] And Nick kept both jobs.
+
+[serious] Remember that report. It comes back.
+
+[nervous] By the end of 1994, the basement holds two hundred and eight million pounds.
+
+[whispers] No bonus fixes that. No lucky week fixes that. So Nick needs a new kind of bet.
+
+[warmly] Say you sell umbrella insurance to your whole street. Every dry day, you keep their money. Easy!
+
+[calm] You're not betting on sunshine. You're betting that nothing happens.
+
+[serious] That's Nick, on the sixteenth of January, 1995. He bets that the Japanese market will stay quiet. Just quiet.
+
+[curious] And what are the odds that something huge happens the very next morning?
+
+[pause=0.6] Five forty-six a.m.
+
+[gasps] The ground under Kobe, Japan, tears open.
+
+[sad] Thousands of people are killed. Whole streets are gone. Next to that, money is nothing.
+
+[softly] But the market opens anyway.
+
+[panicked] And it falls! And Nick's quiet little bet is on FIRE! He could take the loss. He could stop, right now!
+
+[angry] He buys MORE! He's trying to hold up the market of an entire country, with one bank's money!
+
+[nervous] It falls again. He asks London for cash. London sends it. He asks for more. London sends more!
+
+[laughs] They think they're feeding a winner!
+
+[whispers] They're filling the basement.
+
+[serious] Then, on the twenty-third of February, a clerk sent over from London looks at the numbers. And something doesn't add up.
+
+[curious] Where's the money?
+
+[calm] Nick leaves the office.
+
+[deadpan] He does not come back.
+
+[panicked] Then they open the drawer! Eight, eight, eight, eight, eight! And it doesn't stop! It just keeps GOING!
+
+[angry] Eight hundred and twenty-seven MILLION pounds! Gone! That's about twice what the bank had to trade with!
+
+[sad] By Sunday, Barings is bankrupt.
+
+[curious] So what's a bank like that worth, after two centuries?
+
+[pause=0.6] A Dutch company buys it.
+
+[deadpan] For one pound.
+
+[sarcastic] And the bankers? The new owner still pays out tens of millions in bonuses. Not to Nick, of course. That would be wrong.
+
+[sighs] And the people who had lent the bank money? They were facing pennies on the pound.
+
+[serious] Nick is caught at Frankfurt airport. Six and a half years in prison.
+
+[curious] So it was one bad man. Case closed?
+
+[mischievously] Remember that report? The one with the concerns?
+
+[serious] An official inquiry asked what really went wrong. Was it too complicated for anyone to understand? No, it said. People inside the bank had failed to do their jobs.
+
+[calm] Nick dug the hole. But he dug it in an open office, with the lights on, for more than two years.
+
+[warmly] So the next time somebody shows you amazing results, don't ask how they did it. Ask who's checking.
+
+[softly] And the note he left behind? Two words.
+
+[sad] "I'm sorry."

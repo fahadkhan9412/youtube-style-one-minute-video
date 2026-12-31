@@ -29,8 +29,24 @@ Apna voiceover ho to yeh bhi likhein:
 | `examples/emu-war/` | Chota example, comments ke saath |
 | `examples/eiffel-tower/` | Poori 60 second ki video ka code, 32 shots |
 
+## Sab kuch is ek pack mein hai
+| Cheez | Kahan |
+|---|---|
+| Script ka pattern, Shorts aur long dono | `references/script-patterns.md` |
+| Shorts ki poori script (Starbucks) | `examples/script-short/script.txt` |
+| Long video ki poori script (Barings) | `examples/script-long/script.txt` |
+| Jazbaat wali awaaz ka namoona | `examples/voice-reference/reference.mp3` (sirf zip mein) |
+| Awaaz ki naap aur jazbaat ki list | `references/voice-reference.md` |
+| Animation ka behtareen namoona | `examples/enron-chapter/` |
+
+## Shuru se aakhir tak poori video ka message (copy karein)
+> `cartoon-video-pro/SKILL.md` poori parho, phir `references/script-patterns.md`, `engaging-scripts.md`, `viewer-secrets.md`, `finance-scripts.md` aur `voice-reference.md`. Topic: **[company]**. Type: **[Short / Long]**. Pattern follow karo magar misaal ke jumle copy na karo.
+> **Step 1:** sirf script do, har line ke shuru mein jazba bracket mein, saath secret map aur sources. `script_check.py` ka result dikhao, phir ruk jao.
+> **Step 2:** main ElevenLabs se MP3 bana kar dunga. Usay `voice.py --input ... --keep-pauses` se lagao aur `voice_check.py` chalao.
+> **Step 3:** pehle 30-60 second ki animation dikhao (`enron-chapter` wala level), phir ruk jao. Mere OK ke baad baqi video.
+
 ## Sirf script likhwani ho to yeh message bhejein
-> `references/engaging-scripts.md` aur `references/viewer-secrets.md` poori parho aur pehli file ke **paanchon steps** follow karo. Topic: **[apna topic]**. Mujhe do: 10 titles, 5 thumbnail texts, script (awaaz ki hidayat ke saath), har line ke saamne picture ka idea, facts ke sources, **secret map** (kaun sa raaz kahan chhupaya aur kahan khola), aur woh 3 jagah jahan viewer video chhor sakta hai aur tum ne wahan kya badla. `script_check.py` ka result bhi dikhao. Awaaz ya video abhi mat banao.
+> `references/engaging-scripts.md` aur `references/viewer-secrets.md` poori parho aur pehli file ke **paanchon steps** follow karo. `references/script-patterns.md` ka pattern istemal karo (**Short** ya **Long**, jo main likhun). Topic: **[apna topic]**. Mujhe do: 10 titles, 5 thumbnail texts, script (awaaz ki hidayat ke saath), har line ke saamne picture ka idea, facts ke sources, **secret map** (kaun sa raaz kahan chhupaya aur kahan khola), aur woh 3 jagah jahan viewer video chhor sakta hai aur tum ne wahan kya badla. `script_check.py` ka result bhi dikhao. Awaaz ya video abhi mat banao.
 
 **Purani boring script theek karwani ho:** script paste karein aur likhein: "Isay `engaging-scripts.md` ke mutabiq dobara likho. Facts na badlo, aur pehle/baad mein ka table do."
 

@@ -34,14 +34,16 @@ Set `S` to this skill's folder. Make one project folder per video.
 
 **1. Understand the request.** Note topic, length, language, and any reference video. If a reference is given, look at real frames of it and write down its outline weight, head/limb shapes, palette, lighting, sign style, shot length and layouts. If you can only see part of it, say so. Match the style; do not copy its characters, logo or script.
 
-**2. Script.** Read `references/engaging-scripts.md` first (how to explain without sounding like a textbook, five passes, voice/picture table), then `references/viewer-secrets.md` (why viewers stay, how to plant and pay off secrets, bank of true finance facts; every script comes with a secret map), then `references/script-and-story.md`. For companies, frauds, earnings, startups or any money topic also read `references/finance-scripts.md`. Write voice directions into the script, then run `python3 $S/scripts/script_check.py project/script.txt` and rewrite until it passes; a boring script cannot be rescued by animation. Write `project/script.txt`, one sentence group per line. Budget about 2.6 words per second (150-160 words for 60 s). Check facts for true stories, or tell the user they are unchecked.
+**2. Script.** Read `references/engaging-scripts.md` first (how to explain without sounding like a textbook, five passes, voice/picture table), then `references/viewer-secrets.md` (why viewers stay, how to plant and pay off secrets, bank of true finance facts; every script comes with a secret map), and `references/script-patterns.md` (the fixed pattern for Shorts and for long videos, with one complete script each: copy the pattern, never the words), then `references/script-and-story.md`. For companies, frauds, earnings, startups or any money topic also read `references/finance-scripts.md`. Write voice directions into the script, then run `python3 $S/scripts/script_check.py project/script.txt` and rewrite until it passes; a boring script cannot be rescued by animation. Write `project/script.txt`, one sentence group per line. Budget about 2.6 words per second (150-160 words for 60 s). Check facts for true stories, or tell the user they are unchecked.
 
 **3. Voice and word timing.**
 ```bash
 $S/.venv/bin/python $S/scripts/voice.py project --target 60                    # built-in narrator
 $S/.venv/bin/python $S/scripts/voice.py project --input user.mp3 --target 60   # the user's voiceover
 ```
-This tightens dead air, fits the length and writes `words.json` with the second each word is spoken. Do this before drawing: animation follows the voice, never the reverse. Compare the printed words to the script. If the user supplied a voice, always use it, and tell them if you sped it up.
+Then run `scripts/voice_check.py project`: it FAILs a voice without feeling. Read `references/voice-reference.md` for the measured target and the feelings you can write in brackets (`[whispers]`, `[panicked]`...). A recording that is already acted needs `--keep-pauses` and no `--target`.
+
+`voice.py` tightens dead air, fits the length and writes `words.json` with the second each word is spoken. Do this before drawing: animation follows the voice, never the reverse. Compare the printed words to the script. If the user supplied a voice, always use it, and tell them if you sped it up.
 
 **4. Shot list.** Read `references/shot-design.md`. Before coding, write a table in `project/shotlist.md`: word cue, **verb** (who does what to what), shot type, set, new drawing needed, joke, sign text, sound. "He stands and waves" is not a verb that tells a story. Aim for `seconds / 2` shots, no two neighbours with the same type and set, and signs in no more than about two thirds of shots.
 

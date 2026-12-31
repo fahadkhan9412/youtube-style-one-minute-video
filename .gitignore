@@ -17,3 +17,5 @@ cartoon-video-pro/**/*.wav
 cartoon-video-pro/**/*.mp4
 thumbnails/source/out*
 cartoon-video-pro/**/audit.json
+# the user's recording: only in the zip
+cartoon-video-pro/examples/voice-reference/*.mp3
