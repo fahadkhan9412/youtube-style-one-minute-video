@@ -29,8 +29,13 @@ Apna voiceover ho to yeh bhi likhein:
 | `examples/emu-war/` | Chota example, comments ke saath |
 | `examples/eiffel-tower/` | Poori 60 second ki video ka code, 32 shots |
 
+## Sirf script likhwani ho to yeh message bhejein
+> `references/engaging-scripts.md` poori parho aur us ke **paanchon steps** follow karo. Topic: **[apna topic]**. Mujhe do: 10 titles, 5 thumbnail texts, script (awaaz ki hidayat ke saath), har line ke saamne picture ka idea, facts ke sources, aur woh 3 jagah jahan viewer video chhor sakta hai aur tum ne wahan kya badla. `script_check.py` ka result bhi dikhao. Awaaz ya video abhi mat banao.
+
+**Purani boring script theek karwani ho:** script paste karein aur likhein: "Isay `engaging-scripts.md` ke mutabiq dobara likho. Facts na badlo, aur pehle/baad mein ka table do."
+
 ## Finance channel (fraud, earnings, startup) ke liye yeh message bhejein
-> `cartoon-video-pro/SKILL.md`, `references/finance-scripts.md` aur `references/long-videos.md` poori parho. `examples/enron-chapter/` ki script aur shots dekho: mujhe yehi level chahiye. Topic: **[company]**. **Pehle sirf script likho**, har fact ke 2 source do, `script_check.py` pass karo aur script mujhe dikhao. Mere OK ke baad chapter 1 ki awaaz aur video banao, phir ruk jao.
+> `cartoon-video-pro/SKILL.md`, `references/engaging-scripts.md`, `references/finance-scripts.md` aur `references/long-videos.md` poori parho. `examples/enron-chapter/` aur `examples/enron-chapter-2/` ki script aur shots dekho: mujhe yehi level chahiye. Kitabi zubaan bilkul nahi, har baat kahani, sawal ya misaal se samjhao. Topic: **[company]**. **Pehle sirf script likho**, har fact ke 2 source do, `script_check.py` pass karo aur script mujhe dikhao. Mere OK ke baad chapter 1 ki awaaz aur video banao, phir ruk jao.
 
 **Awaaz mein asli jazbaat:** har video ke folder mein `elevenlabs.txt` ban jati hai. Usay ElevenLabs v3 mein paste karein, MP3 banayein, aur AI se kahein ke wohi MP3 istemal kare.
 

@@ -1,6 +1,6 @@
 ---
 name: cartoon-video-pro
-description: Makes finished, high-quality 1080p cartoon explainer videos (thick-outline characters, dense sets, fast cuts, voice-synced signs, music, sound effects) from a topic, script or voiceover file, using code instead of paid video generators. Use this whenever the user asks for an animated video, faceless YouTube video, cartoon story, explainer, documentary-style short, or "a video like this one", or complains that generated videos look basic, empty, slow or amateur, even if they do not mention animation or this skill by name.
+description: Makes finished, high-quality 1080p cartoon explainer videos (thick-outline characters, dense sets, fast cuts, voice-synced signs, music, sound effects) from a topic, script or voiceover file, using code instead of paid video generators. Also writes and repairs video scripts so they hold viewers: hooks, story, simple explanations, no textbook language. Use this whenever the user asks for an animated video, faceless YouTube video, cartoon story, explainer, documentary-style short, or "a video like this one", asks for a video script or says a script is boring, or complains that generated videos look basic, empty, slow or amateur, even if they do not mention animation or this skill by name.
 ---
 
 # Cartoon Video Pro
@@ -34,7 +34,7 @@ Set `S` to this skill's folder. Make one project folder per video.
 
 **1. Understand the request.** Note topic, length, language, and any reference video. If a reference is given, look at real frames of it and write down its outline weight, head/limb shapes, palette, lighting, sign style, shot length and layouts. If you can only see part of it, say so. Match the style; do not copy its characters, logo or script.
 
-**2. Script.** Read `references/script-and-story.md`. For companies, frauds, earnings, startups or any money topic also read `references/finance-scripts.md`. Write voice directions into the script, then run `python3 $S/scripts/script_check.py project/script.txt` and rewrite until it passes; a boring script cannot be rescued by animation. Write `project/script.txt`, one sentence group per line. Budget about 2.6 words per second (150-160 words for 60 s). Check facts for true stories, or tell the user they are unchecked.
+**2. Script.** Read `references/engaging-scripts.md` first (how to explain without sounding like a textbook, five passes, voice/picture table), then `references/script-and-story.md`. For companies, frauds, earnings, startups or any money topic also read `references/finance-scripts.md`. Write voice directions into the script, then run `python3 $S/scripts/script_check.py project/script.txt` and rewrite until it passes; a boring script cannot be rescued by animation. Write `project/script.txt`, one sentence group per line. Budget about 2.6 words per second (150-160 words for 60 s). Check facts for true stories, or tell the user they are unchecked.
 
 **3. Voice and word timing.**
 ```bash
