@@ -24,9 +24,15 @@ Apna voiceover ho to yeh bhi likhein:
 | `references/` | Script, shot design, code ki guide, quality checklist |
 | `lib/` | Characters, camera, sets aur props ka code |
 | `scripts/` | Setup, voice, word timing, checker, render, music aur sound effects |
-| `examples/tesla-chapter/` | **Sab se behtar example:** lambi video ka aik chapter, 38 second, 21 alag shots |
+| `examples/enron-chapter/` | **Sab se behtar example:** finance fraud story, 58 second, 36 alag shots |
+| `examples/tesla-chapter/` | lambi video ka aik chapter, 38 second, 21 alag shots |
 | `examples/emu-war/` | Chota example, comments ke saath |
 | `examples/eiffel-tower/` | Poori 60 second ki video ka code, 32 shots |
+
+## Finance channel (fraud, earnings, startup) ke liye yeh message bhejein
+> `cartoon-video-pro/SKILL.md`, `references/finance-scripts.md` aur `references/long-videos.md` poori parho. `examples/enron-chapter/` ki script aur shots dekho: mujhe yehi level chahiye. Topic: **[company]**. **Pehle sirf script likho**, har fact ke 2 source do, `script_check.py` pass karo aur script mujhe dikhao. Mere OK ke baad chapter 1 ki awaaz aur video banao, phir ruk jao.
+
+**Awaaz mein asli jazbaat:** har video ke folder mein `elevenlabs.txt` ban jati hai. Usay ElevenLabs v3 mein paste karein, MP3 banayein, aur AI se kahein ke wohi MP3 istemal kare.
 
 ## Lambi video (90 second se zyada) ke liye yeh message bhejein
 > `cartoon-video-pro/SKILL.md`, `references/long-videos.md` aur `references/no-templates.md` poori parho, aur `examples/tesla-chapter/shots.js` dekho: mujhe is level ki quality chahiye. Topic: **[topic]**. Poori script chapters mein likho, har chapter 30-45 second. **Pehle sirf chapter 1 banao** aur mujhe contact sheet aur video dikhao. Jab main OK karun tab chapter 2 shuru karna. Har chapter mein kam se kam 3 nayi jagah aur nayi cheezein haath se draw karo. Random pose ya deewar ka rang badalna variety nahi hai. `--force` istemal mat karo.

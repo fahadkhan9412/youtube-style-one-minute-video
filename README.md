@@ -5,7 +5,7 @@ One-minute cartoon explainer videos made with code, plus the skill pack that tea
 | Folder | What is in it |
 |---|---|
 | `cartoon-video-pro/` | The skill pack: start with `SKILL.md` (AI) or `README-URDU.md` (Roman Urdu guide) |
-| `videos/` | Finished videos: Eiffel Tower v2 (final), v1 (first draft), the 21 s Emu War test, and Tesla vs Edison chapter 1 (38 s, the quality target for long videos) |
+| `videos/` | Finished videos: Eiffel Tower v2 (final), v1 (first draft), the 21 s Emu War test, and Tesla vs Edison chapter 1 (38 s), Enron chapter 1 (58 s, the quality target) |
 | `videos/eiffel-tower-source/` | Working files used for Eiffel Tower v2, kept for reference. They expect local audio and model files; for new videos use `cartoon-video-pro/` |
 | `thumbnails/` | YouTube thumbnails (v2 is the current one) and their source |
 

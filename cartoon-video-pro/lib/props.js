@@ -84,7 +84,7 @@ const sign = (w, h, l, c = "#d3222b", size = 70) => {
   l.map((x, i) => txt(0, (i - (l.length - 1) / 2) * sz * 1.02 + sz * 0.33, sz, x, c)).join("") + "</g>";
 };
 const stamp = (l, sz = 110, c = "#d3222b") => {
-  const w = l.length * sz * 0.72 + 50;
+  const w = l.length * sz * 0.8 + 60;
   return `<g>${R(-w / 2, -sz * 0.72, w, sz * 1.44, "#fffaf0ee", 12, 10, c)}${txt(0, sz * 0.36, sz, l, c, "ArchivoB")}</g>`;
 };
 const bill = (r = 0) =>
@@ -211,7 +211,9 @@ const wallR = (c = "url(#wood)") =>
   [0, 1, 2, 3, 4, 5, 6, 7].map((i) => R(40 + i * 250, 120, 190, 560, "#00000022", 4, 4, "#120806")).join("") +
   R(-100, 700, 2200, 26, "#5b3322", 0, 4);
 // last argument 0 = no Eiffel Tower outside (use it for every story that is not in Paris)
-const nightwin = (x, y, w, h, t, paris = 1) =>
+// The Eiffel Tower appears in windows, newspapers, cafes and parks only if shots.js starts with: PARIS = 1;
+let PARIS = 0;
+const nightwin = (x, y, w, h, t, paris = PARIS) =>
   R(x, y, w, h, "url(#night)", 0, 8, "#7a5a2a") +
   [0, 1, 2, 3, 4, 5, 6, 7, 8]
     .map((i) =>
@@ -378,7 +380,7 @@ const plaza = (T, o = {}) =>
   walker(1, 2000 - ((T * 80) % 2300), 645, 0.5, T, -1) +
   walker(4, 700 + ((T * 60) % 900), 642, 0.5, T) +
   [0, 1, 2].map((i) => bird(400 + i * 70 + T * 50, 200 + i * 34, 1, T + i)).join("") +
-  (o.tower !== false ? shadow(o.tx || 1220, 960, 320, 22) + g(o.tx || 1220, 962, 0.93, 0, tower()) : "") +
+  ((o.tower ?? PARIS) ? shadow(o.tx || 1220, 960, 320, 22) + g(o.tx || 1220, 962, 0.93, 0, tower()) : "") +
   Array.from({ length: 22 }, (_, i) => g(rnd(i) * 2000, 975 + rnd(i + 40) * 120, 1, 0, C(0, 0, 7, ["#fff", "#ffd84d", "#e33b3b"][i % 3], 3))).join(
     "",
   );
@@ -549,19 +551,19 @@ const cafe = (T) =>
   R(-300, -300, 2600, 1500, "#f1d9a8", 0, 0) +
   Array.from({ length: 12 }, (_, i) => P(`M-300 ${230 + i * 60} H2300`, "none", 2.5, "#d9bd86")).join("") +
   R(-300, -60, 2600, 190, "#a3121f", 0, 6) +
-  `<g data-bg="1">${txt(960, 112, 100, "CAFÉ DE PARIS", "#fffaf0", "Marker")}</g>` +
+  `<g data-bg="1">${txt(960, 112, 100, PARIS ? "CAFÉ DE PARIS" : "CORNER CAFE", "#fffaf0", "Marker")}</g>` +
   Array.from({ length: 14 }, (_, i) => P(`M${-60 + i * 150} 128 h150 q0 60 -75 60 q-75 0 -75 -60Z`, i % 2 ? "#fffaf0" : "#d3222b", 5)).join("") +
   [80, 1240]
     .map(
       (x) =>
         R(x, 260, 600, 400, "#8fc3d4", 6, 9) +
-        `<g opacity=".9">${g(x + 300, 655, 0.4, 0, tower({ lw: 8 }))}</g>` +
+        (PARIS ? `<g opacity=".9">${g(x + 300, 655, 0.4, 0, tower({ lw: 8 }))}</g>` : "") +
         P(`M${x + 150} 260 V660 M${x + 450} 260 V660`, "none", 6),
     )
     .join("") +
   R(780, 240, 360, 680, "#5b2f1c", 8, 8) +
   R(815, 280, 290, 400, "#ffdf80", 6, 6) +
-  txt(960, 740, 40, "OUVERT", "#ffd84d", "ArchivoB") +
+  txt(960, 740, 40, PARIS ? "OUVERT" : "OPEN", "#ffd84d", "ArchivoB") +
   R(-300, 910, 2600, 500, "#b9b4a4", 0, 6) +
   Array.from({ length: 14 }, (_, i) => P(`M${-60 + i * 160} 912 l-50 200`, "none", 3, "#85806f")).join("") +
   plant(740, 840, 1) +
@@ -588,7 +590,7 @@ const tbl = (x, y, s, T, c) =>
             .join(""),
       ),
   );
-// pic = your own svg (drawn around 0,0 within +-60) instead of the Eiffel Tower photo
+// pic = your own svg (drawn around 0,0 within +-60) as the photo
 const news = (x, y, s, T, h, o = "", pic = null) =>
   g(
     x,
@@ -600,7 +602,7 @@ const news = (x, y, s, T, h, o = "", pic = null) =>
       T1x(-135, -34, 31, h) +
       lines(-240, 10, 210, 7) +
       R(40, -60, 190, 110, "#cfe3e6", 0, 4) +
-      (pic !== null ? g(135, 0, 1, 0, pic) : g(135, 48, 0.1, 0, tower({ lw: 16 }))) +
+      (pic !== null ? g(135, 0, 1, 0, pic) : PARIS ? g(135, 48, 0.1, 0, tower({ lw: 16 })) : P("M60 30 L100 -10 L130 12 L205 -44", "none", 8, "#d3222b")) +
       lines(40, 80, 190, 4) +
       P("M-282 40 l30 -10 m-30 24 l32 0 M282 40 l-30 -10 m30 24 l-32 0", "none", 10) +
       o,

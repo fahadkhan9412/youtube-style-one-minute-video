@@ -36,7 +36,21 @@ const measure = () => {
       w = Math.min(b.right, c.x + r) - Math.max(b.left, c.x - r), h = Math.min(b.bottom - b.height * 0.2, c.y + r) - Math.max(b.top + b.height * 0.2, c.y - r);
     return b.height > 60 && w > 0 && h > 0 && w * h > 0.22 * 4 * r * r;
   })).length;
-  return { chars, signs, tight, bg, scene, words, covered };
+  // text wider than the board, screen, calendar or button it is printed on
+  const spill = [...document.querySelectorAll("#r text")].filter((t) => {
+    if (t.closest("[data-pose], [data-bg]") || !seen(box(t)) || box(t).width < 30) return false;
+    const b = t.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
+    let own = null;
+    for (let e = t.previousElementSibling; e; e = e.previousElementSibling) {
+      if (e.tagName !== "rect" || e.getAttribute("fill") === "none") continue;
+      const r = e.getBBox();
+      if (cx > r.x && cx < r.x + r.width && cy > r.y && cy < r.y + r.height && box(e).width < 1500 && (!own || r.width < own.width)) own = r;
+    }
+    return own && b.width > own.width - 6;
+  }).map((t) => t.textContent);
+  const beheaded = chars.filter((c) => c.s > 0.55 && c.x > 0 && c.x < 1920 && c.y < 50 * c.s).length,
+    peeking = chars.filter((c) => c.s > 0.3 && c.y > 985).length;
+  return { chars, signs, tight, bg, scene, words, covered, spill, beheaded, peeking };
 };
 
 const top = (list) => {
@@ -66,6 +80,15 @@ const judge = (shots, source, words = []) => {
   const written = (code.match(/(?<![\w.$])sh\s*\(/g) || []).length;
   if (n >= 6 && n > written * 1.2) fail.push(`${n} shots come from only ${written} sh(...) calls: they are stamped out by a loop or helper. Write each shot by hand from its own line of the script`);
   if (n < 8) return { fail, note };
+
+  // plain drawing mistakes: a viewer sees these at once
+  shots.forEach((s, i) => {
+    const at = `shot ${i + 1} @${s.t.toFixed(2)}s `;
+    if (s.covered) fail.push(at + "big text covers a face: move the text");
+    if (s.beheaded) fail.push(at + "a head is cut off by the top of the frame: lower the character or make it smaller");
+    [...new Set([...(s.spill || []), ...(s.tight || [])])].forEach((x) => fail.push(at + `"${x}" is wider than the board it is printed on: smaller text or bigger board`));
+    if (s.peeking) note.push(at + "a character shows only a head at the bottom edge: remove it unless it is an audience");
+  });
 
   const hero = shots.map((s) => s.chars[0]);
   const [sz, szN] = top(hero.map(size));

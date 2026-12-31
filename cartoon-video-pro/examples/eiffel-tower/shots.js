@@ -1,3 +1,4 @@
+PARIS = 1; // this story happens in Paris
 // Full 60 s example: 32 shots. Times are absolute seconds on the voice track (see words.json).
 // Picture only: the voice track is not included, so "check" and "video" work here but voice.py/mix.py would need your own recording
 // (and new times). New projects should prefer cue("word") over typed numbers.
@@ -292,7 +293,7 @@ sh(12.1, (t, d, T) => {
       popg(230, 400, pop(T, 13.3), -7, sign(380, 170, ["RUSTY!"], "#c4622d", 96)) +
       [0, 1, 2]
         .map((i) =>
-          popg(730 + i * 20, 470 + i * 120, pop(T, 13.9 + i * 0.2), 6 - i * 7, sign(340, 110, ["BILL: " + "$".repeat(i + 2)], "#d3222b", 62)),
+          popg(730 + i * 20, 340 + i * 108, pop(T, 13.9 + i * 0.2), 6 - i * 7, sign(340, 110, ["BILL: " + "$".repeat(i + 2)], "#d3222b", 62)),
         )
         .join("") +
       `</g>`,

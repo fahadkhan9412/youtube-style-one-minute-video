@@ -143,8 +143,6 @@ const shot = (p, t, file) => p.evaluate((t) => go(t), t).then(() => p.screenshot
         if (k === 1) {
           const m = await p.evaluate(measure);
           seen[i] = Object.assign(m, { start, t: S[i] });
-          if (m.covered) warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s big text covers a face: move the text`);
-          if (m.tight.length) warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s text does not fit its sign: ${m.tight.join(" | ")}`);
         }
         if (k === 0 && r.n < 40)
           warn.push(`shot ${i + 1} @${S[i].toFixed(2)}s has only ${r.n} shapes: it will look empty, add background layers and props`);
@@ -190,7 +188,7 @@ const shot = (p, t, file) => p.evaluate((t) => go(t), t).then(() => p.screenshot
     const { fail, note } = judge(seen.filter(Boolean), shotSource(), words);
     note.forEach((x) => warn.push(x));
     fail.forEach((x) => console.log("FAIL " + x));
-    if (fail.length) console.log("This is a repeated template, not an edited video. Rewrite the shots (references/no-templates.md); `video` stays locked until this passes.");
+    if (fail.length) console.log("Fix every FAIL. Mistakes: move or resize. Repetition: rewrite the shots (references/no-templates.md), never trick the check; `video` stays locked until this passes.");
     fs.writeFileSync(P + "/audit.json", JSON.stringify({ pass: !fail.length, shots: stamp() }));
     process.exitCode = fail.length ? 1 : 0;
     console.log(warn.length ? warn.map((w) => "WARN " + w).join("\n") : "No warnings.");

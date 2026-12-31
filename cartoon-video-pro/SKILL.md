@@ -34,7 +34,7 @@ Set `S` to this skill's folder. Make one project folder per video.
 
 **1. Understand the request.** Note topic, length, language, and any reference video. If a reference is given, look at real frames of it and write down its outline weight, head/limb shapes, palette, lighting, sign style, shot length and layouts. If you can only see part of it, say so. Match the style; do not copy its characters, logo or script.
 
-**2. Script.** Read `references/script-and-story.md`. Write `project/script.txt`, one sentence group per line. Budget about 2.6 words per second (150-160 words for 60 s). Check facts for true stories, or tell the user they are unchecked.
+**2. Script.** Read `references/script-and-story.md`. For companies, frauds, earnings, startups or any money topic also read `references/finance-scripts.md`. Write voice directions into the script, then run `python3 $S/scripts/script_check.py project/script.txt` and rewrite until it passes; a boring script cannot be rescued by animation. Write `project/script.txt`, one sentence group per line. Budget about 2.6 words per second (150-160 words for 60 s). Check facts for true stories, or tell the user they are unchecked.
 
 **3. Voice and word timing.**
 ```bash
@@ -47,7 +47,7 @@ This tightens dead air, fits the length and writes `words.json` with the second 
 
 **For anything over 90 seconds, stop and read `references/long-videos.md` now.** Long films fail differently: the AI runs out of ideas after a minute and fills the rest with one room and random poses.
 
-**5. Build `project/shots.js`.** Read `references/library-api.md` (including the motion kit: `act`, `walk`, `says`, `tally`, `fling`, transitions), then study `examples/tesla-chapter/shots.js`: this is the quality target, 21 shots with 21 different pictures. Also see `examples/emu-war/shots.js` (short, commented, makes its own props and set). `examples/eiffel-tower/shots.js` is a full 32-shot video to borrow layouts from. Minimal shot:
+**5. Build `project/shots.js`.** Read `references/library-api.md` (including the motion kit: `act`, `walk`, `says`, `tally`, `fling`, transitions), then study `examples/enron-chapter/shots.js` (36 shots in 58 s, the quality target) and `examples/tesla-chapter/shots.js`. Also see `examples/emu-war/shots.js` (short, commented, makes its own props and set). `examples/eiffel-tower/shots.js` is a full 32-shot video to borrow layouts from. Minimal shot:
 ```js
 sh(cue('bribe') - 0.1, (t, d, T) => push(t, d, 1.0, 1.1, 960, 540,        // camera
   resto(T) +                                                              // dense set
@@ -61,7 +61,7 @@ A new topic needs its own set and at least 2-4 custom props. Reusing Paris house
 ```bash
 node $S/scripts/render.js check project
 ```
-It reports slow shots, thin sets and cropped text (WARN), and repeated templates (FAIL, which locks `video` until fixed). It also builds `sheet_*.jpg`. Then open the sheets and look at every frame against `references/quality-checklist.md`. The linter cannot see a covered face or a floating object; you can. Expect two or three rounds; the first is never good enough to send. For detail use `render.js frames project 12.4,31.0`.
+It reports slow shots, thin sets and cropped text (WARN). Text on a face, text wider than its board, a head cut off by the frame and repeated templates are FAILs, which lock `video` until fixed. It also builds `sheet_*.jpg`. Then open the sheets and look at every frame against `references/quality-checklist.md`. The linter cannot see a covered face or a floating object; you can. Expect two or three rounds; the first is never good enough to send. For detail use `render.js frames project 12.4,31.0`.
 
 **7. Render and mix.**
 ```bash
@@ -78,7 +78,9 @@ A 60 s video takes a few minutes. The result is `project/final.mp4`. If you edit
 - Everything must be a pure function of time. No `Math.random()`; use `rnd(i)`. Frames are rendered in parallel, so random values would flicker.
 - `T` is absolute time (use it for loops and word cues); `t` is time inside the shot (use it for entrances).
 - In every shot somebody **does** something with a beginning and an end: use `act()` or `walk()`, not one fixed pair of arms.
-- Library windows and newspapers show the Eiffel Tower by default. Outside Paris use `nightwin(..., T, 0)` and `news(..., pic)`.
+- The Eiffel Tower is off by default. Only a story set in Paris starts `shots.js` with `PARIS = 1;`.
+- Women: `hair: 'bob'` or `'bun'` with `lash: 1` (`hc` = hair colour).
+- Text never touches a face. Put text outside `push(...)` when the camera zoom would push it off the screen.
 - Never create shots with a loop or a shared shot function. Write each `sh(...)` yourself.
 - The lead keeps one outfit unless the story is about a disguise.
 - Overlay text is 1-3 words. The narrator says the sentence; the sign gives the punch.
