@@ -67,7 +67,7 @@ Rules: the picture shows **what the words do not say** (the joke, the lie, the r
 The checker finds textbook words, flat rhythm, missing questions and lines nobody can draw. It cannot tell whether the story is good. Do not sprinkle questions to satisfy it: a question earns its place only if the viewer wants the answer.
 
 ## What to hand the user
-10 titles and 5 thumbnail texts → script with voice directions → voice/picture table → fact list with sources → the 3 weak spots. **Wait for their OK before making the voice.**
+10 titles and 5 thumbnail texts → script with voice directions → voice/picture table → secret map (`viewer-secrets.md`) → fact list with sources → the 3 weak spots. **Wait for their OK before making the voice.**
 
 ## Fun is not false
 Drama comes from order, contrast and silence, not from inventing. Keep the exact figure, say what is disputed, include the point in the other side's favour, and never call something a crime unless a court or official source did.
