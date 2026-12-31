@@ -4,14 +4,14 @@ Read after `engaging-scripts.md`. Part 1 is how to hold people, part 2 is how to
 Labels: **[research]** = published study, **[YouTube]** = YouTube's own help page, **[craft]** = storytelling practice, not proven by a study.
 
 ## Part 1: twelve secrets
-1. **People want the missing piece, not the information.** Curiosity comes from the gap between what they know and what they want to know. Give half: "He lost the bank's money. He hid it in one account. Nobody asked about that account." [research: Loewenstein 1994]
+1. **People want the missing piece, not the information.** Curiosity comes from the gap between what they know and what they want to know. Give half: "He lost the bank's money. He hid it in one account. And he left a two-word note." [research: Loewenstein 1994]
 2. **They are most curious when they half-know.** Too new is confusing, too familiar is boring. Start from something famous (Starbucks, Netflix, a bank card) and show the side they never saw. [research: Kang 2009]
 3. **Let them guess wrong.** In that study, curiosity after a wrong guess went with more activity in memory areas of the brain. Ask, wait, then "Wrong!". [research]
 4. **People go back to finish what was left open.** Leave one thing unfinished at the end of each part. Do not claim "unfinished things are remembered better": a 2025 review of the studies found no such memory advantage, only the pull to finish. [research]
 5. **The first 30 seconds are judged against the title.** YouTube says a strong intro means the content matched the title and thumbnail. Show the promised thing first; explain later. [YouTube]
 6. **A dip in the graph is a sentence to cut; a flat part is your next video.** Dips are where viewers skipped or left. "Top moments" are where almost nobody left. A spike may mean they loved it or did not understand it, so watch it. The report needs at least 100 views and 60 s. [YouTube]
 7. **One person before a thousand.** Follow one clerk, then say how many there were. Famous studies found one named person moves people more than statistics; a 2023 repeat did not find it, so treat this as good storytelling, not a law. [mixed research]
-8. **Promise the size of the secret, not the secret.** "One phone call would have ended it. Nobody made it for eight years." They stay to hear which call. [craft]
+8. **Promise the size of the secret, not the secret.** "One phone call would have ended it. Nobody made it." They stay to hear which call. [craft]
 9. **The viewer should know something a character does not.** We see the fake room; the analysts nod. Tension comes from waiting for them to notice. [craft]
 10. **Put the second-best fact first and the best at about two thirds.** Best first leaves nothing; best last is seen by few. [craft]
 11. **After every heavy minute, one light second.** A joke, a fly in an empty basket, a silence. Rest makes the next shock work. [craft]
