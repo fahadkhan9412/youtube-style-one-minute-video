@@ -53,6 +53,33 @@ Finance viewers check. Look up every date, number and quote in two sources befor
 - Never invent quotes, headlines or a named person's role. An invented character must not resemble a real executive.
 - Living people: only what courts or serious sources established. No investment advice.
 
+- Label every fact while researching: VERIFIED (source and date), UNVERIFIED, or GUESS. Only VERIFIED ones enter the script. Re-check prices, rates and rankings on the day the voice is made.
+- Important numbers get `source(T, t0, t1, "Source: SEC filing, 2001")` on screen for 3 s or more, and the full list goes in the description.
+- Every finished video carries "Educational only, not financial advice" on screen once and in the description. No buy or sell calls, no promised returns.
+
+## The middle that most channels skip
+- **The fair counterargument:** give the other side its best sentence before you answer it. Trust rises.
+- **Who benefits, who pays:** one picture each.
+- **One thing the viewer can check** in the next company they read about.
+- At most two open questions at once; close one before opening a third.
+
+## One comparison all the way through
+Choose one everyday picture (a lemonade stand) and return to it at every step: first glass, first lie, empty basket. A new comparison for every term confuses people.
+
+## Place names
+Company and fraud stories happen somewhere real: name the place once. General explainers ("how gas stations earn") name no country and use percentages, so every viewer feels addressed. If the user has a rule about this, theirs wins.
+
+## Title and thumbnail come before the script
+If nobody clicks, the script does not matter. Before writing, deliver 10 titles and 5 thumbnail texts and let the user choose.
+- Put the searchable name in the first four words: "Enron: The Fake Trading Floor That Fooled Wall Street", not "The Day the Lights Went Out".
+- The thumbnail has 3-4 words and never repeats the title. Title explains, thumbnail makes you feel: "NOBODY WAS WORKING".
+- The first 5 seconds must show what the title promised.
+- Promise only what the video proves.
+- Also deliver: two-line description with the keyword first, sources, chapters, one debate question for the pinned comment, and three moments that work as Shorts linking to the full video.
+
+## Every video is its own film
+YouTube does not pay for mass-produced, templated videos. New research, new structure and new drawings each time; never copy another channel's script, title or thumbnail. The user approves script, title, thumbnail and final video before anything is published.
+
 ## Check it
 ```bash
 python3 $S/scripts/script_check.py project/script.txt

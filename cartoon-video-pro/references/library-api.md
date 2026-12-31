@@ -92,6 +92,7 @@ Poses: `rest point pointUp hips shrug cheer think offer hold lift belly head mou
 | `tally(T,t0,t1,from,to,x,y,size,fmt)` | racing number |
 | `nameCard(T,t0,x,y,NAME,'joke',colour,dir)` | sliding name ribbon |
 | `headline(T,t0,x,y,s,PAPER,['LINE','LINE'],pic)` | spinning newspaper |
+| `source(T,t0,t1,"Source: SEC filing, 2001")` | small source label, bottom left |
 | `typeOn(T,t0,text,charsPerSecond)` | typed text (returns a string) |
 | `draw(path,p,width,colour)` `ring(T,t0,x,y,rx,ry,colour)` | self-drawing route, graph, underline; red circle round a detail |
 | `bars(T,t0,x,y,w,h,[['DC',.3,'#..'],...])` | growing chart |
